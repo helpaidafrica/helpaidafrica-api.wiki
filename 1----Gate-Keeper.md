@@ -1,11 +1,9 @@
-# 1 - API Usage - Gate Keeper Screen
-
-## Screenshot
+# Screenshot
 ![gatekeeper](https://github.com/helpaidafrica/HelpAidAfrica_App/raw/master/screenshots/pg1-gatekeeper.jpg) 
 
-## 1.1  getAppHealthCheck
+# 1.1  getAppHealthCheck
 
-### Purpose
+## Purpose
 Query returns health status of the app along with proceed flag. APP Status can be 
  - UP 
  - DOWN
@@ -56,9 +54,9 @@ If the APP is down for maintenance
 ```
 
 ***
-## 1.2)  addGateKeeperValidationInfo 
+# 1.2)  addGateKeeperValidationInfo 
 
-### Purpose
+## Purpose
 This mutation validates client gate keeper code based on following conditions
 - App is up and gate keeper code is valid. 
 - Client IP address is not blocked. Client IP Address can be blocked in case of too many un-successful attempts. In this case, app may refuse, control, or delay access to services.
@@ -107,5 +105,4 @@ If the IP Address is blocked
     }
   }
 }
-
 ```
