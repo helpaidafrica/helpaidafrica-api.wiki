@@ -1,4 +1,4 @@
-# API Usage - Gate Keeper Screen
+# 1 - API Usage - Gate Keeper Screen
 
 ## Screenshot
 ![gatekeeper](https://github.com/helpaidafrica/HelpAidAfrica_App/raw/master/screenshots/pg1-gatekeeper.jpg) 
