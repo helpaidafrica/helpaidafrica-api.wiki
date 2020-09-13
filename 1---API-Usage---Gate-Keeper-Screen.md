@@ -61,9 +61,7 @@ If the APP is down for maintenance
 ### Purpose
 This mutation validates client gate keeper code based on following conditions
 - App is up and gate keeper code is valid. 
-- Client IP address is not blocked. Client IP Address can be blocked if there are too many un-successful gatekeeper codes supplied from the client. In this case, app may refuse, control or delay access to services.
-
-Along with gate keeper code, you also need to supply the IP Address of the client using the app.
+- Client IP address is not blocked. Client IP Address can be blocked in case of too many un-successful attempts. In this case, app may refuse, control, or delay access to services.
 
 > **Important:** _Please proceed to next screen only if proceed flag is set to 1._
 
