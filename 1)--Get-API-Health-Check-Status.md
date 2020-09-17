@@ -54,7 +54,7 @@ If the API is down
       "items": [
         {
           "id": "366ec54d-8771-49c9-bf68-d900a102da48",
-          "isActive": false,
+          "isActive": true,
           "lastUpdated": "2020-09-17T00:00Z",
           "message": "API is down for maintenance.",
           "proceed": false,
