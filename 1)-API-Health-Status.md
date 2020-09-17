@@ -1,6 +1,6 @@
-# a) getApiHealthCheck
+# a) Getting API Health Check status 
 ## Purpose
-Query returns health status of the API (UP|DOWN) along with proceed flag. 
+Use below query to return health status of the API (UP|DOWN) along with proceed flag. 
 
 > **Important:** _Please display the data entry form ONLY IF proceed flag is set to true._
 
@@ -23,7 +23,7 @@ query GetApihealthCheckInfo {
 }
 ```
 
-## Result if API is up
+## Sample result if API is up
 If API is operational (UP), below response is returned
 
 ```json
@@ -45,7 +45,7 @@ If API is operational (UP), below response is returned
   }
 }
 ```
-## Result if API is down
+## Sample result if API is down
 If the API is down, below response is returned
 
 ```json
@@ -69,9 +69,10 @@ If the API is down, below response is returned
 
 
 ```
-# b) Mutations 
+# b) Reference Mutations for Admins
 ## Purpose
-In below scenario, API is down, and then later becomes online.
+In this scenario, API is set to down status first, and then becomes online later. 
+Behind the scenes, these are the queries run by Admin UI
 
 ```graphql
 
