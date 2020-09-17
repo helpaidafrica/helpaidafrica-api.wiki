@@ -23,8 +23,8 @@ query GetApihealthCheckInfo {
 }
 ```
 
-## Success Result - getApihealthCheckInfo
-If the API is up, a success response is returned
+## Result if API is up
+If API is operational (UP), below response is returned
 
 ```json
 {
@@ -45,8 +45,9 @@ If the API is up, a success response is returned
   }
 }
 ```
-## Failed Result - getApihealthCheckInfo
-If the API is down 
+## Result if API is down
+If the API is down, below response is returned
+
 ```json
 {
   "data": {
@@ -65,4 +66,6 @@ If the API is down
     }
   }
 }
+
+
 ```
