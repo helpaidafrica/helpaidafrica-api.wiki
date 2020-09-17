@@ -71,13 +71,15 @@ If the API is down, below response is returned
 ```
 # b) Mutations 
 ## Purpose
-Below scenario, API is down first, and then becomes online. 
+In below scenario, API is down, and then later becomes online.
 
-```graphQL
+```graphql
+
 # API is down for maintenance
-mutation createApihealthCheckInfoWithDownStatus {
+mutation APisDown {
   createApihealthCheckInfo(input: 
     {
+      id: "1",
       isActive: true, 
       lastUpdated: "2020-09-17T00:00Z", 
       proceed: false, 
@@ -93,14 +95,35 @@ mutation createApihealthCheckInfoWithDownStatus {
     updatedAt
   }
 }
+```
 
-# API is now UP. de-activate previously active status
-mutation DeActivateApihealthCheckInfo {
+Response
+```json
+{
+  "data": {
+    "createApihealthCheckInfo": {
+      "id": "1",
+      "isActive": true,
+      "lastUpdated": "2020-09-17T00:00Z",
+      "message": "API is down for maintenance.",
+      "proceed": false,
+      "status": "DOWN",
+      "updatedAt": "2020-09-17T22:45:57.618Z"
+    }
+  }
+}
+```
+API is now UP. de-activate previously active status
+
+```graphql
+
+mutation APIisUP {
+  # de-activate previously active status
   updateApihealthCheckInfo
   (input: 
-    {
-      id: "366ec54d-8771-49c9-bf68-d900a102da48", 
-      isActive: false}) {
+    {id: "1", isActive: false}),
+     condition: {isActive: {eq: true}}
+ {
     id
     createdAt
     updatedAt
@@ -108,11 +131,10 @@ mutation DeActivateApihealthCheckInfo {
     proceed
   }
 }
-
-# API is now UP. Create a new status 
-mutation createApihealthCheckInfoWithUPStatus {
+ # create new status
   createApihealthCheckInfo(input: 
     {
+      id: "2",
       isActive: true, 
       lastUpdated: "2020-09-17T00:00Z", 
       proceed: true, 
@@ -128,3 +150,69 @@ mutation createApihealthCheckInfoWithUPStatus {
     updatedAt
   }
 }
+```
+
+Response
+
+```json
+{
+  "data": {
+    "updateApihealthCheckInfo": {
+      "id": "1",
+      "createdAt": "2020-09-17T22:45:57.618Z",
+      "updatedAt": "2020-09-17T22:47:00.023Z",
+      "message": "API is down for maintenance.",
+      "proceed": false
+    },
+    "createApihealthCheckInfo": {
+      "id": "2",
+      "isActive": true,
+      "lastUpdated": "2020-09-17T00:00Z",
+      "message": "API is operational.",
+      "proceed": true,
+      "status": "UP",
+      "updatedAt": "2020-09-17T22:47:00.065Z"
+    }
+  }
+}
+
+```
+
+Latest Query results
+```graphql
+query GetHealthGenStatus {
+  listApihealthCheckInfos(filter: {isActive: {eq: true}}) {
+    items {
+      id
+      isActive
+      lastUpdated
+      proceed
+      message
+      status
+      updatedAt
+    }
+  }
+}
+```
+
+Response
+
+```json
+{
+  "data": {
+    "listApihealthCheckInfos": {
+      "items": [
+        {
+          "id": "2",
+          "isActive": true,
+          "lastUpdated": "2020-09-17T00:00Z",
+          "proceed": true,
+          "message": "API is operational.",
+          "status": "UP",
+          "updatedAt": "2020-09-17T22:47:00.065Z"
+        }
+      ]
+    }
+  }
+}
+```
