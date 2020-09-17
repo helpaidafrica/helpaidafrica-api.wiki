@@ -1,4 +1,4 @@
-# 1.1) getApiHealthCheck
+# a) getApiHealthCheck
 ## Purpose
 Query returns health status of the API (UP|DOWN) along with proceed flag. 
 
@@ -69,3 +69,62 @@ If the API is down, below response is returned
 
 
 ```
+# b) Mutations 
+## Purpose
+Below scenario, API is down first, and then becomes online. 
+
+```graphQL
+# API is down for maintenance
+mutation createApihealthCheckInfoWithDownStatus {
+  createApihealthCheckInfo(input: 
+    {
+      isActive: true, 
+      lastUpdated: "2020-09-17T00:00Z", 
+      proceed: false, 
+      status: DOWN, 
+      message: "API is down for maintenance."
+    }) {
+    id
+    isActive
+    lastUpdated
+    message
+    proceed
+    status
+    updatedAt
+  }
+}
+
+# API is now UP. de-activate previously active status
+mutation DeActivateApihealthCheckInfo {
+  updateApihealthCheckInfo
+  (input: 
+    {
+      id: "366ec54d-8771-49c9-bf68-d900a102da48", 
+      isActive: false}) {
+    id
+    createdAt
+    updatedAt
+    message
+    proceed
+  }
+}
+
+# API is now UP. Create a new status 
+mutation createApihealthCheckInfoWithUPStatus {
+  createApihealthCheckInfo(input: 
+    {
+      isActive: true, 
+      lastUpdated: "2020-09-17T00:00Z", 
+      proceed: true, 
+      status: UP, 
+      message: "API is operational."
+    }) {
+    id
+    isActive
+    lastUpdated
+    message
+    proceed
+    status
+    updatedAt
+  }
+}
