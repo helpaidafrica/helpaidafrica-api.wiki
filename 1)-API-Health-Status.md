@@ -119,29 +119,16 @@ API is now UP. de-activate previously active status
 ```graphql
 
 mutation APIisUP {
-  # de-activate previously active status
-  updateApihealthCheckInfo
-  (input: 
-    {id: "1", isActive: false}),
-     condition: {isActive: {eq: true}}
- {
+# expire older status
+  updateApihealthCheckInfo(input: {id: "1", isActive: false}, condition: {isActive: {eq: true}}) {
     id
     createdAt
     updatedAt
     message
     proceed
   }
-}
- # create new status
-  createApihealthCheckInfo(input: 
-    {
-      id: "2",
-      isActive: true, 
-      lastUpdated: "2020-09-17T00:00Z", 
-      proceed: true, 
-      status: UP, 
-      message: "API is operational."
-    }) {
+# create new status
+  createApihealthCheckInfo(input: {id: "2", isActive: true, lastUpdated: "2020-09-17T00:00Z", proceed: true, status: UP, message: "API is operational."}) {
     id
     isActive
     lastUpdated
@@ -151,6 +138,7 @@ mutation APIisUP {
     updatedAt
   }
 }
+
 ```
 
 Response
