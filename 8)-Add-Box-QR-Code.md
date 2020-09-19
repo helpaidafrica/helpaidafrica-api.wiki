@@ -6,8 +6,7 @@ Allows a user to pick a donation box. A donation box can be picked either by ent
 Screen needs to validate the donation box. If the box is valid, [Add box] button is enabled. 
  
 ---
-# Query: Search destination by name
-## Get Box Info by box ID
+# Query: Get Box Info by box ID
 
 ---
 # Screenshot
