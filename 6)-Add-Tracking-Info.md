@@ -19,5 +19,18 @@ Tracking info for a destination, such as
 # Query: Display tracking info (filter by destination location)
 
 ---
+# Add photos
+Upload delivery photo to a publicly accessible URL (e.g AWS S3 bucket)
+
+# Mutation: Submit Box tracking info
+
+Tracking info includes
+- time of delivery
+- a destination location
+- a box id 
+- list of delivery photos urls (for the box id/destination)
+- notes
+
+---
 # Screenshot
 ![Add Tracking info](https://github.com/helpaidafrica/HelpAidAfrica_App/blob/master/screenshots/Figma/pg7-addtrackinginfo.jpg?raw=true) 
