@@ -1,7 +1,7 @@
 ***
 # Purpose
-a) Displays tracking info for a destination
-b) Provide Navigation Links to
+- a) Displays tracking info for a destination
+- b) Provide Navigation Links to
   - Add a destination (delivery location)
   - add a box to the destination (selected in the previous step)
   - add a delivery photo
