@@ -6,6 +6,7 @@
   - add a donation box for the destination (selected in the previous step)
   - add a delivery photo
   - add/edit Notes
+- c) Submit tracking info
 
 # Data displayed on the screen
 Tracking info for a destination, such as 
