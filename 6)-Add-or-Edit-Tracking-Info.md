@@ -1,6 +1,6 @@
 ***
 # Purpose
-- a) Displays tracking info for a destination
+- a) Displays tracking info by delivery Destination
 - b) Provide Navigation Links to
   - Add a destination (delivery location)
   - add a donation box for the destination (selected in the previous step)
