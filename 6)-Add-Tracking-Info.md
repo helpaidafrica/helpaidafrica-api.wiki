@@ -3,9 +3,9 @@
 - a) Displays tracking info for a destination
 - b) Provide Navigation Links to
   - Add a destination (delivery location)
-  - add a box to the destination (selected in the previous step)
+  - add a donation box for the destination (selected in the previous step)
   - add a delivery photo
-  - add notes
+  - add/edit Notes
 
 # Data displayed on the screen
 Tracking info for a destination, such as 
@@ -13,11 +13,11 @@ Tracking info for a destination, such as
 - destination location
 - total boxes delivered (for the destination)
 - total photos (for the destination)
-- notes
+- Notes
 
 ---
-# Query: Display tracking info 
+# Query: Display tracking info (filter by destination location)
 
 ---
 # Screenshot
-![User Profile](https://github.com/helpaidafrica/HelpAidAfrica_App/blob/master/screenshots/Figma/pg7-addtrackinginfo.jpg?raw=true) 
+![Add Tracking info](https://github.com/helpaidafrica/HelpAidAfrica_App/blob/master/screenshots/Figma/pg7-addtrackinginfo.jpg?raw=true) 
