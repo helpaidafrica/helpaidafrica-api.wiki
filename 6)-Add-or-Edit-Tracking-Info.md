@@ -9,27 +9,33 @@
 
 # Data displayed on the screen
 Tracking info for a destination, such as 
-- destination name
-- destination location
-- total boxes delivered (for the destination)
-- total photos (for the destination)
+- Destination name
+- Destination location
+- Total boxes delivered (for the destination)
+- Total photos (for the destination)
 - Notes
 
 ---
 # Query: Display tracking info (filter by destination location)
-
+Provide a destination location, display below data
+- Destination label
+- Destination location (lat/long, name)
+- total boxes
+- total delivery photos 
+  
 ---
 # Add photos
-Upload delivery photo to a publicly accessible URL (e.g AWS S3 bucket)
+Upload the delivery photo to a publicly accessible URL (e.g AWS S3 bucket) and save the URL.
 
 # Mutation: Submit Box tracking info
 
 Tracking info includes
-- time of delivery
-- a destination location
-- a box id 
-- list of delivery photos urls (for the box id/destination)
-- notes
+- Time of delivery
+- Destination label
+- Destination location (lat/long)
+- List of box ids (along with their box status, photos URLs, and optional notes)
+- List of delivery photos (for the destination)
+- Notes
 
 ---
 # Screenshot
