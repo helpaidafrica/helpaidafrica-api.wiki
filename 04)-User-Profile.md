@@ -10,10 +10,63 @@ b) Allow a user to change their password
 
 ---
 # Query: Display user profile information
+```graphql
+query MyQuery {
+  getUser(id: "1") {
+    id
+    image {
+      src
+    }
+    isActive
+    name
+    status
+    rank
+  }
+}
+```
+Response
+```json
+{
+  "data": {
+    "getUser": {
+      "id": "1",
+      "image": null,
+      "isActive": true,
+      "name": "user 1",
+      "status": "ACTIVE",
+      "rank": 0
+    }
+  }
+}
+```
 
 ---
 # Mutation: Change user password
 
+```graphql
+
+mutation ChangePassword {
+  updateUser(input: {id: "1", hashedSecret: "hasedpasswrd"}) {
+    isActive
+    name
+    id
+  }
+}
+
+```
+
+Response
+```
+{
+  "data": {
+    "updateUser": {
+      "isActive": true,
+      "name": "user 1",
+      "id": "1"
+    }
+  }
+}
+```
 ---
 # Screenshot
 ![User Profile](https://github.com/helpaidafrica/HelpAidAfrica_App/blob/master/screenshots/Figma/pg4-user-profile.jpg?raw=true) 
