@@ -44,6 +44,7 @@ Tracking info includes
 
 ## step 1: add images
 ```graphql
+# add image for the destination (not specific to the box). let's assume the ID returned is tracking info image id which will be used later
 mutation addTrackingInfoImage($userID: ID = "1") {
   createImage(input: {userID: $userID, altTex: "image_saba.jpb", src: "https://bucket/foo.jpg"}) {
     id
@@ -52,6 +53,7 @@ mutation addTrackingInfoImage($userID: ID = "1") {
   }
 }
 
+# add image for box 1. let's assume the ID returned is box_1_location_image_id which will be used later
 mutation addBoxImage($userID: ID = "1") {
   createImage(input: {userID: $userID, altTex: "image_box_2020-08-A-Box-1-saba.jpb", src: "https://bucket/foo.jpg"}) {
     id
@@ -70,7 +72,7 @@ mutation createTrackingInfo($userID: ID = "1", $isActive: Boolean = true, $Notes
     timeOfDelivery: "2020-09-21T00:00:00Z", 
     userID: $userID, notes: $Notes, 
     id: "1", 
-    imageID: "d417de7d-1042-4c86-b77d-60b96f09fb47"}) {
+    imageID: "tracking info image id"}) {
     id
     isActive
     timeOfDelivery
@@ -94,6 +96,7 @@ Response
 ```
 
 ## step 3: add Boxes to tracking info 
+Add Box 1 for the tracking info. Note that box 1 has an image.
 
 ```graphql
 
