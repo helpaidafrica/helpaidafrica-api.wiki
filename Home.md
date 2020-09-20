@@ -1,6 +1,6 @@
 Welcome to the helpaidafrica-api wiki!
 
-# Query: List Box categories
+# Query: Box Categories
 ```graphql
 query MyQuery {
   listBoxCategorys(limit: 5) {
