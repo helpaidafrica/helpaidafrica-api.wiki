@@ -17,6 +17,10 @@ Tracking info for a destination, such as
 - Notes
 
 ---
+# Screenshot
+![Add Tracking info](https://github.com/helpaidafrica/HelpAidAfrica_App/blob/master/screenshots/Figma/pg7-addtrackinginfo.jpg?raw=true) 
+
+---
 # Query: Display tracking info (filter by destination location)
 Provide a destination location, display below data
 - Destination label
@@ -38,6 +42,167 @@ Tracking info includes
 - List of delivery photos (for the destination)
 - Notes
 
----
-# Screenshot
-![Add Tracking info](https://github.com/helpaidafrica/HelpAidAfrica_App/blob/master/screenshots/Figma/pg7-addtrackinginfo.jpg?raw=true) 
+## step 1: add images
+```graphql
+mutation addTrackingInfoImage($userID: ID = "1") {
+  createImage(input: {userID: $userID, altTex: "image_saba.jpb", src: "https://bucket/foo.jpg"}) {
+    id
+    altTex
+    src
+  }
+}
+
+mutation addBoxImage($userID: ID = "1") {
+  createImage(input: {userID: $userID, altTex: "image_box_2020-08-A-Box-1-saba.jpb", src: "https://bucket/foo.jpg"}) {
+    id
+    altTex
+    src
+  }
+}
+```
+
+## step 2: create tracking info record
+```graphql
+
+mutation createTrackingInfo($userID: ID = "1", $isActive: Boolean = true, $Notes: String = "some notes") {
+  createTrackingInfo(input: {
+    isActive: $isActive, 
+    timeOfDelivery: "2020-09-21T00:00:00Z", 
+    userID: $userID, notes: $Notes, 
+    id: "1", 
+    imageID: "d417de7d-1042-4c86-b77d-60b96f09fb47"}) {
+    id
+    isActive
+    timeOfDelivery
+    userID
+  }
+}
+
+Response
+
+```json
+{
+  "data": {
+    "createTrackingInfo": {
+      "id": "1",
+      "isActive": true,
+      "timeOfDelivery": "2020-09-21T00:00:00Z",
+      "userID": "1"
+    }
+  }
+}
+```
+
+## step 3: add Boxes to tracking info 
+
+```graphql
+
+mutation Track_Box_1 (
+  $trackingInfoID: ID = "1",
+  $userID: ID = "1", 
+  $locationInfoID: ID = "2", 
+  $isFinal: Boolean = true, 
+  $isActive: Boolean = true,
+  $boxID: ID = "2020-08-A-Box-1",
+  $boxTrackingImageId: ID = "box_1_tracking_image_id",
+  $status: BoxStatus = DELIVERED   
+  ) {
+
+    # add tracking location for box 1 
+    track_box_1 : createBoxLocation
+    (input: {
+      boxID: $boxID, 
+      isActive: $isActive, 
+      isFinal: $isFinal, 
+      locationInfoID: $locationInfoID, 
+      trackingInfoID: $trackingInfoID, 
+      userID: $userID, 
+      image: $boxTrackingImageId })
+    { boxID    isActive    trackingInfoID }
+
+    # update box 1 status 
+    update_boxstatus: updateBox(input: { 
+      status: $status, 
+      id: $boxID
+    }) 
+    { id isActive status }
+}
+
+```
+
+Response
+
+```json
+{
+  "data": {
+    "track_box_1": {
+      "boxID": "2020-08-A-Box-1",
+      "isActive": true,
+      "trackingInfoID": "1"
+    },
+    "update_boxstatus": {
+      "id": "2020-08-A-Box-1",
+      "isActive": true,
+      "status": "DELIVERED"
+    }
+  }
+}
+
+```
+
+Add Box 2 for the same tracking info. Note that box 2 has no image. 
+```graphql
+
+
+
+mutation Track_Box_2 (
+  $trackingInfoID: ID = "1",
+  $userID: ID = "1", 
+  $locationInfoID: ID = "2", 
+  $isFinal: Boolean = true, 
+  $isActive: Boolean = true,
+  $boxID: ID = "2020-08-A-Box-2",
+  $status: BoxStatus = DELIVERED   
+  ) {
+
+    # add tracking location for box 2
+    track_box_1 : createBoxLocation
+    (input: {
+      boxID: $boxID, 
+      isActive: $isActive, 
+      isFinal: $isFinal, 
+      locationInfoID: $locationInfoID, 
+      trackingInfoID: $trackingInfoID, 
+      userID: $userID
+    })
+    { boxID    isActive    trackingInfoID }
+
+    # update box 2 status 
+    update_boxstatus: updateBox(input: { 
+      status: $status, 
+      id: $boxID
+    }) 
+    { id isActive status }
+}
+
+```
+
+Response
+
+```json
+{
+  "data": {
+    "track_box_1": {
+      "boxID": "2020-08-A-Box-2",
+      "isActive": true,
+      "trackingInfoID": "1"
+    },
+    "update_boxstatus": {
+      "id": "2020-08-A-Box-2",
+      "isActive": true,
+      "status": "DELIVERED"
+    }
+  }
+}
+
+```
