@@ -40,6 +40,7 @@ Response
     }
   }
 }
+---
 ```
 # Query: Search Boxes by a Category
 
@@ -91,8 +92,6 @@ Response
   }
 }
 ```
-
-
 ---
 # Query: Get Box Info by box Title
 
@@ -127,8 +126,6 @@ Response
 }
 ```
 ---
-
----
 # Query: Get Box Info by QR Code
 
 ```graphql
@@ -162,4 +159,80 @@ Response
     }
   }
 }
+```
+---
+
+# Query: Get Shipments and details of couple of donation boxes
+
+```graphql
+query MyQuery {
+  listShipments {
+    items {
+      id
+      isActive
+      boxes(limit: 2) {
+        items {
+          id
+          contents
+          boxCategoryID
+          status
+        }
+      }
+    }
+  }
+}
+```
+
+Response
+
+```json
+{
+  "data": {
+    "listShipments": {
+      "items": [
+        {
+          "id": "2020-08-A",
+          "isActive": true,
+          "boxes": {
+            "items": [
+              {
+                "id": "2020-08-A-Box-1",
+                "contents": "Womens Clothes-Western [43]",
+                "boxCategoryID": "Womens Clothes-Western",
+                "status": "DELIVERED"
+              },
+              {
+                "id": "2020-08-A-Box-10",
+                "contents": "Girls Clothes-Western [129]",
+                "boxCategoryID": "Girls Clothes-Western",
+                "status": "NEW"
+              }
+            ]
+          }
+        },
+        {
+          "id": "2020-08-B",
+          "isActive": true,
+          "boxes": {
+            "items": [
+              {
+                "id": "2020-08-B-Box-S1",
+                "contents": "Mens Clothes-Western",
+                "boxCategoryID": "Mens Clothes-Western",
+                "status": "NEW"
+              },
+              {
+                "id": "2020-08-B-Box-S100",
+                "contents": "Toys",
+                "boxCategoryID": "Toys",
+                "status": "NEW"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
+```
 ```
