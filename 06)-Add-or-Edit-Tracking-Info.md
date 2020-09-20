@@ -79,7 +79,7 @@ mutation createTrackingInfo($userID: ID = "1", $isActive: Boolean = true, $Notes
     userID
   }
 }
-
+```
 Response
 
 ```json
