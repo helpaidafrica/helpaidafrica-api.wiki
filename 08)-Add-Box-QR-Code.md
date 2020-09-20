@@ -5,6 +5,8 @@ Allows a user to pick a donation box. A donation box can be picked either by ent
 # Data displayed on the screen
 Screen needs to validate the donation box. If the box is valid, [Add box] button is enabled. 
  
+QR Code should be pre-configured in the Box table. 
+
 ---
 # Query: Get Box Info by box Title
 
