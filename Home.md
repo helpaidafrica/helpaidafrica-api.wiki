@@ -1,6 +1,6 @@
 Welcome to the helpaidafrica-api wiki!
 
-# List 5 Box categories
+# Query: List Box categories (limit to 5 results)
 
 ```graphql
 query MyQuery {
@@ -41,7 +41,7 @@ Response
   }
 }
 ```
-# Search Boxes by a Category
+# Query: Search Boxes by a Category
 
 ```graphql
 query MyQuery {
@@ -85,6 +85,78 @@ Response
           "orgID": "0",
           "title": "172",
           "contents": "Mens Clothes-Eastern [60.0]"
+        }
+      ]
+    }
+  }
+}
+```
+
+
+---
+# Query: Get Box Info by box Title
+
+```graphql
+query MyQuery {
+  BoxByTitle(title: "C124") {
+    items {
+      id
+      status
+      qrCode
+      title
+    }
+  }
+}
+```
+
+Response
+```json
+{
+  "data": {
+    "BoxByTitle": {
+      "items": [
+        {
+          "id": "2020-08-A-Box-C124",
+          "status": "NEW",
+          "qrCode": "https://track.helpaidafrica.org/where-is-my-donation-box?id=2020-08-A-Box-C124",
+          "title": "C124"
+        }
+      ]
+    }
+  }
+}
+```
+---
+
+---
+# Query: Get Box Info by QR Code
+
+```graphql
+query MyQuery {
+  BoxByQRCode(qrCode: "https://track.helpaidafrica.org/where-is-my-donation-box?id=2020-08-A-Box-C124") {
+    items {
+      id
+      status
+      qrCode
+      title
+    }
+  }
+}
+
+
+```
+
+Response
+```json
+{
+  "data": {
+    "BoxByQRCode": {
+      "items": [
+        {
+          "id": "2020-08-A-Box-C124",
+          "status": "NEW",
+          "qrCode": "https://track.helpaidafrica.org/where-is-my-donation-box?id=2020-08-A-Box-C124",
+          "title": "C124"
         }
       ]
     }
