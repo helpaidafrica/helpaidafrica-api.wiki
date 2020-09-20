@@ -1,7 +1,6 @@
 Welcome to the helpaidafrica-api wiki!
 
-# Query: List Box categories (limit to 5 results)
-
+# Query: List Box categories
 ```graphql
 query MyQuery {
   listBoxCategorys(limit: 5) {
