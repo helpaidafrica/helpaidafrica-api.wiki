@@ -7,7 +7,7 @@ A list of donation box ids, content, delivery status, location.
  
 ---
 # Query: Get List of Boxes by user
-Please make sure to filter out in-active data
+Please make sure to filter out in-active data based on isActive flag
 
 ```graphql
 query BoxByUserId {
