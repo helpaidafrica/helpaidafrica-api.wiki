@@ -7,14 +7,16 @@ A list of donation box ids, content, delivery status, location.
  
 ---
 # Query: Get List of Boxes by user
+Below query returns boxes scanned by UserId=1, with latest values showing on top. 
 Please make sure to filter out in-active data based on isActive flag
 
 ```graphql
+# showing latest scanned item first
 query BoxByUserId {
-  
-  BoxUsersByUserId(userID: "1", filter: {isActive: {eq: true}}) {
+  BoxLocationByScannedUserId(scannedByUserID: "1", filter: {isActive: {eq: true}}, sortDirection: DESC) {
     items {
       boxID
+      scanDateTime
       box {
         isActive
         status
@@ -33,6 +35,8 @@ query BoxByUserId {
         }
         addressID
       }
+      isFinal
+      isActive
     }
   }
 }
@@ -44,31 +48,11 @@ Response
 ```json
 {
   "data": {
-    "BoxUsersByUserId": {
+    "BoxLocationByScannedUserId": {
       "items": [
         {
-          "boxID": "2020-08-A-Box-1",
-          "box": {
-            "isActive": true,
-            "status": "DELIVERED",
-            "title": "1",
-            "notes": null,
-            "boxCategoryID": "Womens Clothes-Western"
-          },
-          "locationInfo": {
-            "locationLabel": "Saba Islamic Center",
-            "isActive": true,
-            "latitude": "37.4213761",
-            "longitude": "-121.9605887",
-            "id": "2",
-            "address": {
-              "id": "2"
-            },
-            "addressID": "2"
-          }
-        },
-        {
           "boxID": "2020-08-A-Box-2",
+          "scanDateTime": "2020-09-19T14:00:00Z",
           "box": {
             "isActive": true,
             "status": "DELIVERED",
@@ -86,7 +70,33 @@ Response
               "id": "2"
             },
             "addressID": "2"
-          }
+          },
+          "isFinal": true,
+          "isActive": true
+        },
+        {
+          "boxID": "2020-08-A-Box-1",
+          "scanDateTime": "2020-09-19T10:00:00Z",
+          "box": {
+            "isActive": true,
+            "status": "DELIVERED",
+            "title": "1",
+            "notes": null,
+            "boxCategoryID": "Womens Clothes-Western"
+          },
+          "locationInfo": {
+            "locationLabel": "Saba Islamic Center",
+            "isActive": true,
+            "latitude": "37.4213761",
+            "longitude": "-121.9605887",
+            "id": "2",
+            "address": {
+              "id": "2"
+            },
+            "addressID": "2"
+          },
+          "isFinal": true,
+          "isActive": true
         }
       ]
     }
