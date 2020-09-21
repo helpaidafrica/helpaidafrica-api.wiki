@@ -5,7 +5,7 @@ Allows a user to set the delivery status for a donation box.
 # Data displayed on the screen
 A list of donation boxes and their status code.
  
-# Query: Get Location Info Id by location label or lat/long
+# Query: Get Location Info Id by destination label
 
 ```graphql
 # Get Location Info where location starts with Saba
