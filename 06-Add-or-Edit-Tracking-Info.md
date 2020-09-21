@@ -16,6 +16,10 @@ Tracking info for a destination, such as
 - Total photos (for the destination)
 - Notes
 
+# Script location
+
+[link](https://github.com/helpaidafrica/helpaidafrica-api/blob/master/public/GraphQL/wiki/6.init-data-addBoxTrackingInfo.graphql)
+
 ---
 # Screenshot
 ![Add Tracking info](https://github.com/helpaidafrica/HelpAidAfrica_App/blob/master/screenshots/Figma/pg7-addtrackinginfo.jpg?raw=true) 
