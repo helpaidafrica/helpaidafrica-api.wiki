@@ -18,7 +18,7 @@ Tracking info for a destination, such as
 
 # Script location
 
-[link](https://github.com/helpaidafrica/helpaidafrica-api/blob/master/public/GraphQL/wiki/6.init-data-addBoxTrackingInfo.graphql)
+[GraphQL Script](https://github.com/helpaidafrica/helpaidafrica-api/blob/master/public/GraphQL/wiki/6.init-data-addBoxTrackingInfo.graphql)
 
 ---
 # Screenshot
