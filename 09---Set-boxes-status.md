@@ -107,6 +107,8 @@ Response
 ```
 ---
 # Mutation: Set box status
+Maintain status of these boxes on the client side. Please make any changes to the backend database ONLY when the user press [submit button]("https://github.com/helpaidafrica/helpaidafrica-api/wiki/06-Add-or-Edit-Tracking-Info"). 
+
 
 ---
 # Screenshot
