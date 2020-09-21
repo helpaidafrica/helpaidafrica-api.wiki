@@ -5,9 +5,9 @@ Allows a user to set the delivery status for a donation box.
 # Data displayed on the screen
 A list of donation boxes and their status code.
 
-
 # Query: Get List of Boxes by destination location
-Once we know the location Info Id, we can just query all boxes for it along with their tracking information.
+Query all boxes along with their tracking information by location Info Id. To obtain Location Info Id, see [here](https://github.com/helpaidafrica/helpaidafrica-api/wiki/07-Enter---Select-Destination)
+
 ```graphql
 query GetBoxesForLocation {
   BoxLocationInfoByLocationInfoId(locationInfoID: "2", filter: {isActive: {eq: true}}) {
@@ -69,49 +69,10 @@ Response
 }
 ```
 
---- 
-# Query: Get Location Info Id by destination label
-If you don't have the location info id, here is how to query for it
-```graphql
-# Get Location Info where location starts with Saba
-query GetLocationInfoByDestination {
-  listLocationInfos(filter: {locationLabel: {beginsWith: "Saba"}, isActive: {eq: true}}) {
-    items {
-      id
-      isActive
-      locationLabel
-      longitude
-      latitude
-    }
-  }
-}
-
----
-
-Response
-
-```json
-{
-  "data": {
-    "listLocationInfos": {
-      "items": [
-        {
-          "id": "2",
-          "isActive": true,
-          "locationLabel": "Saba Islamic Center",
-          "longitude": "-121.9605887",
-          "latitude": "37.4213761"
-        }
-      ]
-    }
-  }
-}
-
-```
 ---
 
 # Mutation: Set box status
-Maintain status of these boxes on the client side. Please make any changes to the backend database ONLY when the user press [submit button](https://github.com/helpaidafrica/helpaidafrica-api/wiki/06-Add-or-Edit-Tracking-Info). 
+Maintain status of these boxes on the client side. Please save changes to the backend database ONLY upon user clicking the submit button in [add or edit tracking info](https://github.com/helpaidafrica/helpaidafrica-api/wiki/06-Add-or-Edit-Tracking-Info) step. 
 
 
 ---
