@@ -18,7 +18,7 @@ Tracking info for a destination, such as
 
 # Script location
 
-[GraphQL Script](https://github.com/helpaidafrica/helpaidafrica-api/blob/master/public/GraphQL/wiki/06 Add or Edit Tracking Info.graphql)
+[GraphQL Script]("https://github.com/helpaidafrica/helpaidafrica-api/blob/master/public/GraphQL/wiki/06 Add or Edit Tracking Info.graphql")
 
 ---
 # Screenshot
