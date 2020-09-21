@@ -40,7 +40,8 @@ query BoxByUserId {
 ```
 
 Response
-```
+
+```json
 {
   "data": {
     "BoxUsersByUserId": {
