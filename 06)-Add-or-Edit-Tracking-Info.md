@@ -153,7 +153,7 @@ Response
 
 ```
 
-Add Box 2 for the same tracking info. Note that box 2 has no image. 
+Add Box 2 for the same tracking info and location Info Id. Note that box 2 has no image. 
 ```graphql
 
 
