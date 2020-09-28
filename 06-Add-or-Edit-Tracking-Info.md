@@ -48,36 +48,40 @@ Tracking info includes
 
 ## step 1: add images
 ```graphql
-# add image for the destination (not specific to the box). let's assume the ID returned is tracking info image id which will be used later
+# add image for the tracking info 
 mutation addTrackingInfoImage($userID: ID = "1") {
   createImage(input: {
     userID: $userID, 
-    label: "tracking info image", 
-    altText: "tracking info image", 
+    label: "tracking info image 3", 
+    altText: "tracking info image 3", 
     isActive: true,
+    dateAdded: "2020-09-21T00:00:00Z",
     src: "https://bucket/foo.jpg"}) {
     id
     altText
     src
+    label
+    dateAdded
   }
 }
 
-# add image for box 1. let's assume the ID returned is box_1_location_image_id which will be used later
+# add image for box 1. 
 
-mutation addBoxImage($userID: ID = "1") {
-
+mutation addTrackingInfoImage($userID: ID = "1") {
   createImage(input: {
     userID: $userID, 
-    label: "tracking info image", 
-    altText: "tracking info image", 
+    label: "box image 1", 
+    altText: "box image 1", 
     isActive: true,
-    src: "https://bucket/2020-08-24-120000-Box-1-saba.jpg"}) {
+    dateAdded: "2020-09-21T00:00:00Z",
+    src: "https://bucket/foo.jpg"}) {
     id
     altText
     src
+    label
+    dateAdded
   }
 }
-
 ```
 
 ## step 2: create tracking info record
