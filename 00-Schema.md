@@ -46,8 +46,11 @@ Stores Image information. Never use delete operation on an Image.
 ## Fields
 ### ID
 Use this naming convention
+
 YYYYMMDD-HHmmSS-{target type name}-user_{user id}-{alt text}.{extension}
+
 e.g. 
+
 20200927-082845-Box-user_001-some caption goes here.JPEG
 
 ### altText
