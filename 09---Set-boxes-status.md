@@ -5,6 +5,83 @@ Allows a user to set the delivery status for a donation box.
 # Data displayed on the screen
 A list of donation boxes and their status code.
 
+# Query: Get BoxStatus Enum values
+Run the following introspection query to get list of possible Box Status values
+
+```graphql
+
+query GetBoxStatusEnumValues {
+  GetBoxStatusEnumValues: __type(name: "BoxStatus") {
+    name, enumValues (includeDeprecated : false) {
+      name
+    }
+  }
+}
+
+```
+
+Response
+```json
+{
+  "data": {
+    "GetBoxStatusEnumValues": {
+      "name": "BoxStatus",
+      "enumValues": [
+        {
+          "name": "NEW"
+        },
+        {
+          "name": "PACKAGED"
+        },
+        {
+          "name": "PICKUP_IN_TRANSIT"
+        },
+        {
+          "name": "PICKUP_COMPLETED"
+        },
+        {
+          "name": "READY_TO_SHIP"
+        },
+        {
+          "name": "IN_TRANSIT"
+        },
+        {
+          "name": "DELIVERED"
+        },
+        {
+          "name": "FAILED_TO_DELIVER"
+        },
+        {
+          "name": "CANCELLED"
+        },
+        {
+          "name": "REJECTED"
+        },
+        {
+          "name": "DAMAGED"
+        },
+        {
+          "name": "PARTIALLY_DAMAGED"
+        },
+        {
+          "name": "LOST"
+        },
+        {
+          "name": "DUPLICATE"
+        },
+        {
+          "name": "DIVERTED"
+        },
+        {
+          "name": "ERROR"
+        }
+      ]
+    }
+  }
+}
+```
+
+
 # Query: Get List of Boxes by destination location
 Query all boxes along with their tracking information by location Info Id. To obtain Location Info Id, see [here](https://github.com/helpaidafrica/helpaidafrica-api/wiki/07-Enter---Select-Destination)
 
