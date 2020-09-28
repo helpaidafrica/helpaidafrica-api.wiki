@@ -50,21 +50,34 @@ Tracking info includes
 ```graphql
 # add image for the destination (not specific to the box). let's assume the ID returned is tracking info image id which will be used later
 mutation addTrackingInfoImage($userID: ID = "1") {
-  createImage(input: {userID: $userID, altTex: "image_saba.jpb", src: "https://bucket/foo.jpg"}) {
+  createImage(input: {
+    userID: $userID, 
+    label: "tracking info image", 
+    altText: "tracking info image", 
+    isActive: true,
+    src: "https://bucket/foo.jpg"}) {
     id
-    altTex
+    altText
     src
   }
 }
 
 # add image for box 1. let's assume the ID returned is box_1_location_image_id which will be used later
+
 mutation addBoxImage($userID: ID = "1") {
-  createImage(input: {userID: $userID, altTex: "image_box_2020-08-A-Box-1-saba.jpb", src: "https://bucket/foo.jpg"}) {
+
+  createImage(input: {
+    userID: $userID, 
+    label: "tracking info image", 
+    altText: "tracking info image", 
+    isActive: true,
+    src: "https://bucket/2020-08-24-120000-Box-1-saba.jpg"}) {
     id
-    altTex
+    altText
     src
   }
 }
+
 ```
 
 ## step 2: create tracking info record
@@ -72,22 +85,19 @@ mutation addBoxImage($userID: ID = "1") {
 
 # step 2: create tracking info record
 mutation createTrackingInfo(
-    $userID: ID = "1", $isActive: Boolean = true, $Notes: String = "some notes",
-    $imageID: ID = "d417de7d-1042-4c86-b77d-60b96f09fb47") {
+    $userID: ID = "1", $isActive: Boolean = true, 
+    $Notes: String = "some notes",
+    $imageID: ID = "0") {
   createTrackingInfo(input: {
     isActive: $isActive, 
     timeOfDelivery: "2020-09-21T00:00:00Z", 
     userID: $userID, notes: $Notes, 
-    id: "1", 
     imageID: $imageID
     }) {
-      id
-      isActive
-      timeOfDelivery
-      userID
-      image { id src user { id name}}
-      notes
-      createdAt
+    id
+    isActive
+    timeOfDelivery
+    userID
   }
 }
 
@@ -98,62 +108,88 @@ Response
 {
   "data": {
     "createTrackingInfo": {
-      "id": "1",
+      "id": "e9739103-c69e-4eda-8a1a-c8c9fcab032d",
       "isActive": true,
       "timeOfDelivery": "2020-09-21T00:00:00Z",
-      "userID": "1",
-      "image": {
-        "id": "d417de7d-1042-4c86-b77d-60b96f09fb47",
-        "src": "https://bucket/foo.jpg",
-        "user": {
-          "id": "1",
-          "name": "user 1"
-        }
-      },
-      "notes": "some notes",
-      "createdAt": "2020-09-21T04:36:40.489Z"
+      "userID": "1"
     }
   }
 }
 ```
+## step 3: Create Location Info for current location and destination
+```graphql
+mutation create_LocationInfo_currentLocation
+ {
+ create_LocationInfo_currentLocation: createLocationInfo(input: {
+    isActive: true, 
+    locationLabel: "this is the user current location", 
+    latitude: 0, longitude: 0, addressID: "0"}) {
+    id
+    isActive
+    latitude
+    locationLabel
+  }
+}
 
-## step 3: add Boxes to tracking info 
-Add Box 1 for the tracking info. Note that box 1 has an image.
+# optionally, create location Info for destination location
+mutation create_LocationInfo_destination
+ {
+ create_LocationInfo_destinationLocation: createLocationInfo(input: {
+    isActive: true, 
+    locationLabel: "this is the destination location", 
+    latitude: 0, longitude: 0, addressID: "0"}) {
+    id
+    isActive
+    latitude
+    locationLabel
+  }
+}
+
+```
+
+## step 4: add Boxes to tracking info 
 
 ```graphql
 
-mutation Track_Box_1 (
+mutation Track_Multiple_Boxes (
   $trackingInfoID: ID = "1",
   $userID: ID = "1", 
   $locationInfoID: ID = "2", 
-  $isFinal: Boolean = true, 
-  $isActive: Boolean = true,
-  $boxID: ID = "2020-08-A-Box-1",
-  $boxTrackingImageId: ID = "box_1_tracking_image_id",
-  $status: BoxStatus = DELIVERED,
-  $scan_date: AWSDateTime = "2020-09-19T00:00:00Z"
+  $destinationLocationInfoID: ID = "3", 
+  $scanDateTime: AWSDateTime = "2020-09-21T00:00:00Z"
   ) {
 
     # add tracking location for box 1 
     track_box_1 : createBoxLocation
     (input: {
-      boxID: $boxID, 
-      isActive: $isActive, 
-      isFinal: $isFinal, 
+      isActive: true, 
       locationInfoID: $locationInfoID, 
       trackingInfoID: $trackingInfoID, 
-      scannedByUserID: $userID, 
-      imageID: $boxTrackingImageId,
-      scanDateTime:$scan_date
-    })
-    { boxID    isActive    trackingInfoID scanDateTime scannedByUserID}
-
-    # update box 1 status 
-    update_boxstatus: updateBox(input: { 
-      status: $status, 
-      id: $boxID
-    }) 
-    { id isActive status }
+      destinationLocationInfoID: $destinationLocationInfoID,
+      imageID: "0",       
+      boxID: "2020-08-A-Box-1", 
+      boxStatus: DELIVERED,
+      scanDateTime: $scanDateTime,
+      scannedByUserID: $userID 
+    }
+    )
+    {id trackingInfoID boxID boxStatus scanDateTime scannedByUserID}
+  
+    # add tracking location for box 2
+    track_box_2 : createBoxLocation
+    (input: {
+      isActive: true, 
+      locationInfoID: $locationInfoID, 
+      trackingInfoID: $trackingInfoID, 
+      destinationLocationInfoID: $destinationLocationInfoID,
+      imageID: "0", 
+      boxID: "2020-08-A-Box-2", 
+      boxStatus: LOST,
+      scanDateTime: $scanDateTime,
+      scannedByUserID: $userID 
+    }
+    )
+    {id trackingInfoID boxID boxStatus scanDateTime scannedByUserID}
 }
 
 
@@ -165,76 +201,24 @@ Response
 {
   "data": {
     "track_box_1": {
-      "boxID": "2020-08-A-Box-1",
-      "isActive": true,
-      "trackingInfoID": "1"
-    },
-    "update_boxstatus": {
-      "id": "2020-08-A-Box-1",
-      "isActive": true,
-      "status": "DELIVERED"
-    }
-  }
-}
-
-```
-
-Add Box 2 for the same tracking info and location Info Id. Note that box 2 has unknown image ID of 0. 
-```graphql
-
-mutation Track_Box_2 (
-  $trackingInfoID: ID = "1",
-  $userID: ID = "1", 
-  $locationInfoID: ID = "2", 
-  $isFinal: Boolean = true, 
-  $isActive: Boolean = true,
-  $boxID: ID = "2020-08-A-Box-2",
-  $status: BoxStatus = DELIVERED ,
-  $scan_date: AWSDateTime = "2020-09-19T00:00:00Z"  
-  ) {
-
-    # add tracking location for box 2
-    track_box_2 : createBoxLocation
-    (input: {
-      boxID: $boxID, 
-      isActive: $isActive, 
-      isFinal: $isFinal, 
-      locationInfoID: $locationInfoID, 
-      trackingInfoID: $trackingInfoID, 
-      scannedByUserID: $userID,
-      scanDateTime:$scan_date
-      imageID: "0" # unknown image
-    })
-    { boxID    isActive    trackingInfoID  scanDateTime scannedByUserID}
-
-    # update box 2 status 
-    update_boxstatus: updateBox(input: { 
-      status: $status, 
-      id: $boxID
-    }) 
-    { id isActive status }
-}
-
-```
-
-Response
-
-```json
-{
-  "data": {
-    "track_box_2": {
-      "boxID": "2020-08-A-Box-2",
-      "isActive": true,
+      "id": "83a9afc5-2889-43dc-b991-41fdfec02e6c",
       "trackingInfoID": "1",
-      "scanDateTime": "2020-09-19T00:00:00Z",
+      "boxID": "2020-08-A-Box-1",
+      "boxStatus": "DELIVERED",
+      "scanDateTime": "2020-09-21T00:00:00Z",
       "scannedByUserID": "1"
     },
-    "update_boxstatus": {
-      "id": "2020-08-A-Box-2",
-      "isActive": true,
-      "status": "DELIVERED"
+    "track_box_2": {
+      "id": "2c5cdc2c-8690-43a5-8920-60cdec6b9ba8",
+      "trackingInfoID": "1",
+      "boxID": "2020-08-A-Box-2",
+      "boxStatus": "LOST",
+      "scanDateTime": "2020-09-21T00:00:00Z",
+      "scannedByUserID": "1"
     }
   }
 }
 
 ```
+
+
