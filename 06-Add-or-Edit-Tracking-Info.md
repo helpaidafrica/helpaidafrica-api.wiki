@@ -131,7 +131,8 @@ mutation create_LocationInfo_currentLocation
   }
 }
 
-# optionally, create location Info for destination location
+# optionally, create location Info for destination location. 
+# If lat/long/address are unknown, just enter label user has provided
 mutation create_LocationInfo_destination
  {
  create_LocationInfo_destinationLocation: createLocationInfo(input: {
