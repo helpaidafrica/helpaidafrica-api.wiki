@@ -81,6 +81,60 @@ Response
 }
 ```
 
+# Get List of IN_TRANSIT Boxes
+```graphql
+
+query Box_IN_TRANSIT{
+  GetAllBoxes_IN_TRANSIT: BoxByStatus(status: IN_TRANSIT, sortDirection: ASC, filter: {isActive: {eq: true}}) {
+    items {
+      id
+      title
+      org {
+        id
+        name
+      }
+    }
+  }
+}
+
+```
+
+Response (first 3 rows)
+```json
+{
+  "data": {
+    "GetAllBoxes_IN_TRANSIT": {
+      "items": [
+        {
+          "id": "2020-08-A-Box-1",
+          "title": "1",
+          "org": {
+            "id": "0",
+            "name": "Unknown Org"
+          }
+        },
+        {
+          "id": "2020-08-A-Box-10",
+          "title": "10",
+          "org": {
+            "id": "0",
+            "name": "Unknown Org"
+          }
+        },
+        {
+          "id": "2020-08-A-Box-100",
+          "title": "100",
+          "org": {
+            "id": "0",
+            "name": "Unknown Org"
+          }
+        }
+      ]
+    }
+  }
+}
+```
+
 
 # Query: Get List of Boxes by destination location
 Query all boxes along with their tracking information by location Info Id. To obtain Location Info Id, see [here](https://github.com/helpaidafrica/helpaidafrica-api/wiki/07-Enter---Select-Destination)
