@@ -82,6 +82,8 @@ Response
 ```
 
 # Get List of IN_TRANSIT Boxes
+Use this query to get list of IN_TRANSIT boxes
+
 ```graphql
 
 query Box_IN_TRANSIT{
@@ -134,7 +136,52 @@ Response (first 3 rows)
   }
 }
 ```
+# Query: Get Un-delivered boxes 
+Use this query to return ALL boxes that are not yet delivered
 
+```graphql
+query GetUndeliveredBoxes {
+  GetUndeliveredBoxes:listBoxs(filter: {status: {ne: DELIVERED}, isActive: {eq: true}}) {
+    items {
+      id
+      title
+      boxCategoryID
+      status
+    }
+  }
+}
+```
+
+Response 
+
+```json
+{
+  "data": {
+    "GetUndeliveredBoxes": {
+      "items": [
+        {
+          "id": "2020-08-B-Box-S77",
+          "title": "S77",
+          "boxCategoryID": "Toys",
+          "status": "IN_TRANSIT"
+        },
+        {
+          "id": "2020-08-A-Box-74_2",
+          "title": "74_2",
+          "boxCategoryID": "Toys",
+          "status": "IN_TRANSIT"
+        },
+        {
+          "id": "2020-08-A-Box-178",
+          "title": "178",
+          "boxCategoryID": "Womens Clothes-Western",
+          "status": "IN_TRANSIT"
+        }
+      ]
+    }
+  }
+}
+```
 
 # Query: Get List of Boxes by destination location
 Query all boxes along with their tracking information by location Info Id. To obtain Location Info Id, see [here](https://github.com/helpaidafrica/helpaidafrica-api/wiki/07-Enter---Select-Destination)
