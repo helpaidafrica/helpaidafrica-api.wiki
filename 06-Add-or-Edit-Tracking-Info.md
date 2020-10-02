@@ -226,4 +226,31 @@ Response
 
 ```
 
+# step 5: Update Box Status 
 
+```graphql
+mutation UpdateBoxStatus {
+  updateBox_1: updateBox(input: {id: "2020-08-A-Box-1", status: DELIVERED})    {    id     isActive     status}
+  updateBox_2: updateBox(input: {id: "2020-08-A-Box-2", status: LOST})    {    id     isActive     status}
+}
+
+```
+
+Response 
+
+```json
+{
+  "data": {
+    "updateBox_1": {
+      "id": "2020-08-A-Box-1",
+      "isActive": true,
+      "status": "DELIVERED"
+    },
+    "updateBox_2": {
+      "id": "2020-08-A-Box-2",
+      "isActive": true,
+      "status": "LOST"
+    }
+  }
+}
+```
