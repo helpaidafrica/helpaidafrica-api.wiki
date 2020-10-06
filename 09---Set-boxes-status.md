@@ -31,28 +31,16 @@ Response
           "name": "NEW"
         },
         {
-          "name": "PACKAGED"
-        },
-        {
-          "name": "PICKUP_IN_TRANSIT"
-        },
-        {
-          "name": "PICKUP_COMPLETED"
-        },
-        {
-          "name": "READY_TO_SHIP"
-        },
-        {
           "name": "IN_TRANSIT"
         },
         {
+          "name": "AT_WAREHOUSE"
+        },
+        {
+          "name": "COUNTY_CENTER"
+        },
+        {
           "name": "DELIVERED"
-        },
-        {
-          "name": "FAILED_TO_DELIVER"
-        },
-        {
-          "name": "CANCELLED"
         },
         {
           "name": "REJECTED"
@@ -74,6 +62,24 @@ Response
         },
         {
           "name": "ERROR"
+        },
+        {
+          "name": "PACKAGED"
+        },
+        {
+          "name": "PICKUP_IN_TRANSIT"
+        },
+        {
+          "name": "PICKUP_COMPLETED"
+        },
+        {
+          "name": "READY_TO_SHIP"
+        },
+        {
+          "name": "FAILED_TO_DELIVER"
+        },
+        {
+          "name": "CANCELLED"
         }
       ]
     }
