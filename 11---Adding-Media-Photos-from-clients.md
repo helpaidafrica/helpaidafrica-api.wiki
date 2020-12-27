@@ -14,12 +14,13 @@ npm install aws-amplify aws-amplify-react-native @react-native-community/netinfo
 ```
 
 Use the below link to get started:
+
 https://docs.amplify.aws/start/q/integration/react-native
 
 # 2) Get credentials to access the API
-Credentials are stored inside "aws-exports.js". This file is how the Amplify client is able to connect with your backend services. 
+Credentials are stored inside "aws-exports.js". This file is how the Amplify client is able to connect with helpaidafrica API backend. 
 
-Place aws-exports.js in the src directory. 
+Please Place aws-exports.js in the src directory. 
 
 ```javascript
 import aws_exports from "./aws-exports";
