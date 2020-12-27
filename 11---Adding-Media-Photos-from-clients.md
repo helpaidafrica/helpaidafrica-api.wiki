@@ -18,9 +18,9 @@ Use the below link to get started:
 https://docs.amplify.aws/start/q/integration/react-native
 
 # 2) Get credentials to access the API
-Credentials are stored inside "aws-exports.js". This file is how the Amplify client is able to connect with helpaidafrica API backend. 
+Credentials are stored inside "aws-exports.js". This file is how your client application is able to connect with the helpaidafrica API backend. 
 
-Please Place aws-exports.js in the src directory. 
+Please place aws-exports.js in the src directory. 
 
 ```javascript
 import aws_exports from "./aws-exports";
@@ -71,7 +71,9 @@ Steps are:
 ### 1) Upload photo to s3 
 
 Use below naming convention for the file 
+```
 <Current datetime in iso 8601 format>-uuid-<filename>.<file extension>
+```
 
 ```javascript
    function get_file_name(file_name) {
@@ -93,7 +95,9 @@ Use below naming convention for the file
 Add a new record in the Image table, with the following information 
 
  - ImageID: this should be unique and use below format 
+```
     <box id>-<label or friendly name>-uuid
+```
  - src:
     s3_path from step 1
  - label: 
