@@ -105,9 +105,9 @@ Add a new record in the Image table, with the following information
  - altText:
     <label or friendly name>
  - userID: 
-   <ID of the user uploading the image>. userID must exist in the User table.
+ID of the user uploading the image. userID must exist in the User table. If you don't have it, hard-code it to "1" for now.
  - isActive: 
-   hard-coded to True
+hard-coded to True
  - dateAdded:
    <Current datetime in iso 8601 format>
 
@@ -202,16 +202,16 @@ Retrieve a time-sensitive URL link from S3 (link expires in 15 minutes). This li
 const image = await Storage.get(s3_path);
 ```
 
-
 ---
 
 # Reference
 
-## Sample Applicaion
-Use the below code sample to see how to download/upload photos 
+## Sample Application - HAA Box Tracker
+Visit [HAA Box Tracker](https://dev.track.helpaidafrica.org/) to see an example of uploading/download Box Photos. Source code is located [here](https://github.com/helpaidafrica/helpaidafrica-TrackApp/blob/dev/src/App.js).
 
-https://github.com/helpaidafrica/helpaidafrica-TrackApp/blob/dev/src/App.js
+![Screeshot](https://github.com/helpaidafrica/helpaidafrica-api/blob/master/public/assets/img/haa-track-homepage-screenshot.jpg?raw=true) 
 
+---
 
 ## AWS Workshop - Managing Photos
 https://amplify-workshop.go-aws.com/60_managing_photos.html
